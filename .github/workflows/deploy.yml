@@ -1,0 +1,52 @@
+name: Unzip and Deploy REHAN to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip source code
+        run: |
+          unzip -o "rehan---personal-ai-assistant.zip" -d temp_app
+          if [ -d "temp_app/src" ]; then
+            cp -rf temp_app/* .
+          else
+            SUBDIR=$(find temp_app -maxdepth 2 -name "src" -printf "%h\n" | head -n 1)
+            cp -rf "$SUBDIR"/* .
+          fi
+          rm -rf temp_app
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies and Build
+        run: |
+          npm install
+          npm run build -- --base=/rehan-assistant/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        
