@@ -1,0 +1,9 @@
+{
+  "name": "REHAN - Personal AI Assistant",
+  "description": "Futuristic bilingual AI personal assistant featuring hands-free voice, real-time Google search grounding, and smart app actions.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
