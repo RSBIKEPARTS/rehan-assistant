@@ -24,10 +24,10 @@ jobs:
           fi
           rm -rf temp_app
 
-      - name: Setup Node.js & Java 17
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -40,7 +40,13 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "REHAN" "com.ghumobike.rehan" --web-dir=dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.ghumobike.rehan",
+            "appName": "REHAN",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
 
       - name: Add Android Permissions (Contacts, Call, Mic, Foreground)
